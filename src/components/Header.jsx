@@ -1,4 +1,4 @@
-import { ShoppingBag, Search, MapPin, ShieldCheck } from 'lucide-react';
+import { ShoppingBag, Search, MapPin } from 'lucide-react';
 import { STORE_NAME } from '../lib/formatters';
 
 export default function Header({
@@ -6,7 +6,6 @@ export default function Header({
   onOpenCart,
   searchQuery,
   onSearchChange,
-  onGoAdmin,
 }) {
   return (
     <header className="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -30,16 +29,6 @@ export default function Header({
 
           {/* أزرار الهيدر */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onGoAdmin}
-              title="لوحة التحكم"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-teal-700 hover:bg-slate-100 transition"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              لوحة التحكم
-            </button>
-
             <button
               type="button"
               onClick={onOpenCart}
