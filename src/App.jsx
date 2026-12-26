@@ -66,7 +66,7 @@ export default function App() {
     setLoading(true);
     const [catRes, prodRes] = await Promise.all([
       supabase.from('categories').select('*').order('sort_order', { ascending: true }),
-      supabase.from('products').select('*').order('created_at', { ascending: false }),
+      supabase.from('products').select('id, name, description, price, category_id, image_url, in_stock, created_at').order('created_at', { ascending: false }),
     ]);
 
     if (!catRes.error && catRes.data?.length) {
@@ -149,7 +149,6 @@ export default function App() {
         onOpenCart={() => setIsCartOpen(true)}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        onGoAdmin={() => navigateTo('/admin')}
       />
 
       <main className="flex-1">
@@ -171,7 +170,7 @@ export default function App() {
         />
       </main>
 
-      <Footer onGoAdmin={() => navigateTo('/admin')} />
+      <Footer />
 
       <CartDrawer
         isOpen={isCartOpen}
