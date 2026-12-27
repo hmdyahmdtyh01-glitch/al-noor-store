@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
-import { DEMO_CATEGORIES, DEMO_PRODUCTS } from './data/demoProducts';
+import { DEMO_CATEGORIES } from './data/demoProducts';
 import Header from './components/Header';
 import HeroBanner from './components/HeroBanner';
 import CategoryFilter from './components/CategoryFilter';
@@ -17,7 +17,8 @@ export default function App() {
   const [session, setSession] = useState(null);
 
   const [categories, setCategories] = useState(DEMO_CATEGORIES);
-  const [products, setProducts] = useState(DEMO_PRODUCTS);
+  const [products, setProducts] = useState([]);
+  const [loadError, setLoadError] = useState(false);
   const [loading, setLoading] = useState(isSupabaseConfigured);
 
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
@@ -64,6 +65,7 @@ export default function App() {
     }
 
     setLoading(true);
+    setLoadError(false);
     const [catRes, prodRes] = await Promise.all([
       supabase.from('categories').select('*').order('sort_order', { ascending: true }),
       supabase.from('products').select('id, name, description, price, category_id, image_url, in_stock, created_at').order('created_at', { ascending: false }),
@@ -72,8 +74,11 @@ export default function App() {
     if (!catRes.error && catRes.data?.length) {
       setCategories(catRes.data);
     }
-    if (!prodRes.error && prodRes.data) {
-      setProducts(prodRes.data);
+    if (prodRes.error) {
+      setProducts([]);
+      setLoadError(true);
+    } else {
+      setProducts(prodRes.data || []);
     }
     setLoading(false);
   }
@@ -164,6 +169,7 @@ export default function App() {
           products={filteredProducts}
           categories={categories}
           loading={loading}
+          error={loadError}
           cartItems={cartItems}
           onAddToCart={handleAddToCart}
           onUpdateQuantity={handleUpdateQuantity}
