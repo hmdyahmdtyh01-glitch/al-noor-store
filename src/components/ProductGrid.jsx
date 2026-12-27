@@ -1,10 +1,11 @@
 import ProductCard from './ProductCard';
-import { PackageSearch } from 'lucide-react';
+import { AlertCircle, PackageSearch } from 'lucide-react';
 
 export default function ProductGrid({
   products,
   categories,
   loading,
+  error,
   cartItems,
   onAddToCart,
   onUpdateQuantity,
@@ -21,6 +22,18 @@ export default function ProductGrid({
             className="bg-white rounded-2xl border border-slate-200 h-80 animate-pulse"
           />
         ))}
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="max-w-6xl mx-auto px-4 py-14 text-center">
+        <AlertCircle className="w-12 h-12 text-rose-300 mx-auto mb-3" />
+        <p className="text-slate-700 font-bold">تعذّر تحميل المنتجات</p>
+        <p className="text-xs text-slate-500 mt-1">
+          في مشكلة في الاتصال بالمتجر. حدّث الصفحة وحاول تاني.
+        </p>
       </div>
     );
   }
